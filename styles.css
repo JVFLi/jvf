@@ -1,0 +1,138 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f5f7;
+  color: #1f2933;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+button {
+  font: inherit;
+}
+
+.game-shell {
+  width: min(100%, 520px);
+}
+
+.game-header {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.score {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.restart,
+.controls button {
+  border: 1px solid #9aa5b1;
+  background: #ffffff;
+  color: #1f2933;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.restart {
+  min-height: 36px;
+  padding: 0 14px;
+}
+
+.status {
+  min-height: 28px;
+  margin-bottom: 8px;
+  color: #b42318;
+  font-weight: 700;
+  text-align: center;
+}
+
+.board {
+  --grid-size: 16;
+  display: grid;
+  grid-template-columns: repeat(var(--grid-size), 1fr);
+  width: min(100%, 520px);
+  aspect-ratio: 1;
+  border: 2px solid #1f2933;
+  background: #cbd5e1;
+}
+
+.cell {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: #eef2f6;
+}
+
+.cell-snake {
+  background: #2f7d32;
+}
+
+.cell-food {
+  background: #d92d20;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  grid-template-areas:
+    ". up ."
+    "left down right";
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.controls button {
+  width: 56px;
+  height: 44px;
+  font-size: 22px;
+  line-height: 1;
+}
+
+[data-direction="up"] {
+  grid-area: up;
+}
+
+[data-direction="left"] {
+  grid-area: left;
+}
+
+[data-direction="down"] {
+  grid-area: down;
+}
+
+[data-direction="right"] {
+  grid-area: right;
+}
+
+@media (max-width: 420px) {
+  body {
+    padding: 16px;
+  }
+
+  .game-header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .restart {
+    grid-column: 1 / -1;
+  }
+}
